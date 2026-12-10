@@ -524,7 +524,8 @@ def request_lines(pedidos_da_pessoa):
         verbo = PEDIDO_VERBO.get(p["tipo"], "pediu")
         para = f" para {' e '.join(p['para'])}" if p["para"] else ""
         resumo = p["resumo"][:1].lower() + p["resumo"][1:]
-        lines.append(f"🙋 {verbo}{esc(para)} (<{p['url']}|{p['tarefa']}>): {esc(resumo)}")
+        # Sem emoji: a Ângela achou forçado um 🙋 por linha (10/12/2026).
+        lines.append(f"• {verbo}{esc(para)} (<{p['url']}|{p['tarefa']}>): {esc(resumo)}")
     return lines
 
 
